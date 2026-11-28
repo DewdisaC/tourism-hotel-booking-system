@@ -1,0 +1,11 @@
+{
+  "name": "tourism-hotel-booking-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tourism hotel booking demo: search stays, compare hotels, and confirm a reservation.",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "author": "Chanul Dewdisa Nakandala",
+  "license": "MIT"
+}

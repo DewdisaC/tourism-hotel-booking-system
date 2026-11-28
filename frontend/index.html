@@ -3,45 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tourism Hotel Booking</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
-    header { background: #007bff; color: white; padding: 20px; text-align: center; }
-    .search { margin: 20px 0; }
-    input, button { padding: 10px; margin: 5px; }
-    .hotel-card { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-  </style>
+  <title>HarborStay — Tourism Hotel Booking</title>
+  <meta name="description" content="Search Sri Lankan stays, compare hotels, and confirm a booking. A full-stack portfolio demo by Chanul Dewdisa.">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <h1>Tourism Hotel Booking System</h1>
-    <p>Find and book the best hotels for your trip</p>
+  <header class="nav">
+    <a class="brand" href="#top">HarborStay</a>
+    <nav class="nav-links">
+      <a href="#search">Search</a>
+      <a href="#stays">Stays</a>
+      <button type="button" id="open-bookings" class="text-btn">My bookings</button>
+    </nav>
   </header>
-  <div class="search">
-    <input type="text" id="destination" placeholder="Destination">
-    <input type="date" id="checkin">
-    <input type="date" id="checkout">
-    <button onclick="searchHotels()">Search Hotels</button>
-  </div>
-  <div id="results"></div>
-  <script>
-    function searchHotels() {
-      const dest = document.getElementById('destination').value || 'Colombo';
-      document.getElementById('results').innerHTML = `
-        <div class="hotel-card">
-          <h3>Luxury Hotel in ${dest}</h3>
-          <p>AI Recommended | Rating: 4.8</p>
-          <p>Price: $120 / night</p>
-          <button>Book Now</button>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Tourism hotel booking</p>
+        <h1>Stay somewhere worth the trip.</h1>
+        <p class="lede">Search coast, hill-country, and city hotels. Compare price and rating, then hold a reservation in one pass.</p>
+      </div>
+      <form id="search" class="search-card" autocomplete="off">
+        <label>Destination
+          <input id="destination" name="destination" type="text" placeholder="Galle, Kandy, Colombo…" value="Galle">
+        </label>
+        <label>Check-in
+          <input id="checkin" name="checkin" type="date" required>
+        </label>
+        <label>Check-out
+          <input id="checkout" name="checkout" type="date" required>
+        </label>
+        <label>Guests
+          <input id="guests" name="guests" type="number" min="1" max="8" value="2">
+        </label>
+        <button id="search-btn" type="submit">Search stays</button>
+      </form>
+    </section>
+
+    <section class="results-wrap" id="stays">
+      <div class="results-head">
+        <div>
+          <h2 id="results-title">Stays in Galle</h2>
+          <p id="results-meta">Pick dates to see nightly totals.</p>
         </div>
-        <div class="hotel-card">
-          <h3>Budget Stay in ${dest}</h3>
-          <p>Great Value | Rating: 4.2</p>
-          <p>Price: $45 / night</p>
-          <button>Book Now</button>
+        <label class="sort">Sort
+          <select id="sort">
+            <option value="match">Best match</option>
+            <option value="price">Price</option>
+            <option value="rating">Rating</option>
+          </select>
+        </label>
+      </div>
+      <div id="results" class="grid"></div>
+    </section>
+  </main>
+
+  <dialog id="stay-dialog">
+    <form id="book-form" method="dialog">
+      <div class="dialog-top">
+        <div>
+          <p class="eyebrow" id="dlg-city"></p>
+          <h3 id="dlg-name"></h3>
         </div>
-      `;
-    }
-  </script>
+        <button type="button" class="icon-btn" id="close-dialog" aria-label="Close">×</button>
+      </div>
+      <p id="dlg-blurb"></p>
+      <ul id="dlg-amenities" class="chips"></ul>
+      <p class="price-line"><strong id="dlg-price"></strong> <span id="dlg-nights"></span></p>
+      <div class="form-grid">
+        <label>Full name
+          <input id="guest-name" name="guestName" required placeholder="Your name" value="Chanul Dewdisa">
+        </label>
+        <label>Email
+          <input id="guest-email" name="email" type="email" required placeholder="you@email.com" value="chanul@example.com">
+        </label>
+      </div>
+      <p id="form-error" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="cancel-book">Cancel</button>
+        <button type="submit" id="confirm-book">Confirm booking</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="bookings-dialog">
+    <div class="dialog-top">
+      <h3>My bookings</h3>
+      <button type="button" class="icon-btn" id="close-bookings" aria-label="Close">×</button>
+    </div>
+    <div id="bookings-list"></div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <footer>
+    <p>HarborStay demo · Chanul Dewdisa Nakandala · <a href="https://github.com/DewdisaC/tourism-hotel-booking-system">GitHub</a></p>
+  </footer>
+  <script src="app.js"></script>
 </body>
 </html>

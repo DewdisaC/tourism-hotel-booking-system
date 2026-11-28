@@ -1,40 +1,51 @@
 # Tourism Hotel Booking System
 
-A modern full-stack web application for tourism hotel search, booking, and management. Features AI-powered recommendations, responsive design, and clean architecture.
+HarborStay is a working tourism booking demo. Search a destination, compare stays, and confirm a reservation. The browser keeps the booking, and the Node server stores a copy when the API is running.
 
-## Features
-- Hotel search and filtering
-- Real-time availability and booking
-- User authentication
-- AI recommendations for hotels and tours
-- Admin dashboard for hotel management
-- Responsive UI
+Built by Chanul Dewdisa Nakandala as a portfolio project.
 
-## Tech Stack
-- **Frontend**: React / Next.js, TypeScript, Tailwind CSS
-- **Backend**: Node.js / Express or Java Spring Boot
-- **Database**: PostgreSQL / MongoDB
-- **AI**: Integration ideas for recommendation engine
-- **Deployment**: Docker, Vercel / Render
+## What you can do
 
-## Project Structure
-```
-frontend/     # React application
-backend/      # API server
-database/     # Schema and migrations
-docs/        # Documentation
+- Search by city, region, or hotel name
+- Set check-in, check-out, and guest count
+- Sort by match, price, or rating
+- Open a stay and confirm a booking with a reference number
+- Review saved bookings in this browser
+- Post the same booking to `POST /api/bookings` when the server is running
+
+The match order is a scored ranking (rating, city match, price, and guest fit). It is not a remote AI model.
+
+## Run it
+
+```bash
+npm start
 ```
 
-## Getting Started
-1. Clone the repo
-2. Install dependencies
-3. Configure environment variables
-4. Run frontend and backend
+Open [http://localhost:4173](http://localhost:4173).
+
+You can also open `frontend/index.html` directly. Search and booking still work. The API sync is skipped when the page is not served by the backend.
+
+## API
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/health` | Server check and booking count |
+| GET | `/api/bookings` | Bookings stored in this server process |
+| POST | `/api/bookings` | Save a booking (`name`, `email`, `hotel`) |
+
+Bookings in the API live in memory and reset when the server stops. The browser copy stays in `localStorage`.
+
+## Layout
+
+```
+frontend/index.html   Demo interface
+frontend/styles.css
+frontend/app.js
+backend/server.js     Static host and booking API
+```
 
 ## Author
-Chanul Dewdisa Nakandala
-Full Stack Developer & AI Enthusiast
-LinkedIn: https://www.linkedin.com/in/chanul-nakandala-b460b5340/
-GitHub: https://github.com/DewdisaC
 
-This is a portfolio project demonstrating full-stack and AI development skills.
+Chanul Dewdisa Nakandala  
+GitHub: https://github.com/DewdisaC  
+LinkedIn: https://www.linkedin.com/in/chanul-nakandala-b460b5340/
